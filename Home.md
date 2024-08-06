@@ -1,6 +1,6 @@
 # Topic
 Services to protect web applications from common exploits and DDoS attacks
-#Tools that will be helpful\n\n
+# Tools that will be helpful
 1. AWS Shield
 2. AWS WAF
 3. Amazon CloudFront
