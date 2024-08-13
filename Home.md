@@ -8,3 +8,5 @@ Services to protect web applications from common exploits and DDoS attacks. We w
 5. AWS Firewall Manager
 6. AWS Elastic Load Balancing
 7. AWS CloudTrail
+# Diagram
+![Screenshot 2024-08-12 at 10 00 02 PM](https://github.com/user-attachments/assets/27486073-2fae-4466-8fe6-41cb9f9a1568)
