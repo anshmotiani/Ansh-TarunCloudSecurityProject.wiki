@@ -55,3 +55,82 @@ Deployment Plan for Web Application Security Services
 * Backup and Recovery:
 > * Automated Backups: Schedule regular backups of all security configurations and AMI templates to allow for quick recovery in case of failure.
 > * Disaster Recovery Plan: Develop a disaster recovery plan to ensure business continuity in case of a major security breach.
+
+# Updated Deployment Plan to Focus on DDoS attacks
+1. Use AWS Shield for DDoS Protection
+AWS Shield Standard:
+
+Automatic Protection: Ensure AWS Shield Standard is enabled for all your resources (this is automatically provided for all AWS customers).
+Always-On Detection: AWS Shield Standard provides continuous monitoring and automatic inline mitigations to protect your application.
+AWS Shield Advanced:
+
+2. Leverage AWS CloudFront for DDoS Mitigation
+
+Content Delivery Network (CDN):
+Global Edge Network: Use AWS CloudFront to distribute your content globally, which absorbs and mitigates DDoS attacks by distributing traffic across many edge locations.
+
+Web Application Firewall (WAF) Integration: Integrate AWS WAF with CloudFront to protect against application-layer attacks (e.g., SQL injection, XSS) in addition to DDoS.
+
+Rate-Based Rules: Configure rate-based rules in AWS WAF to limit the number of requests from any single IP address.
+
+3. Implement Rate Limiting and Traffic Filtering
+Rate Limiting:
+
+Limit Requests: Implement rate limiting in your API Gateway or load balancer to control the number of requests that can be made from a single IP address.
+
+Adaptive Rate Limiting: Use adaptive rate limiting to adjust limits based on real-time traffic analysis.
+Traffic Filtering:
+
+Filter Malicious Traffic: Use AWS WAF to block traffic from known malicious IP addresses, regions, or networks that are frequently involved in DDoS attacks.
+
+IP Reputation Lists: Integrate third-party IP reputation services to block requests from high-risk IP addresses.
+
+4. Design a Scalable Architecture
+
+Auto Scaling:
+
+Horizontal Scaling: Implement Auto Scaling for your EC2 instances to automatically adjust capacity based on incoming traffic. This helps absorb sudden spikes in traffic caused by DDoS attacks.
+
+Elastic Load Balancing (ELB): Use ELB to distribute incoming traffic across multiple instances, preventing any single instance from being overwhelmed.
+
+Serverless Architectures:
+
+Use AWS Lambda: Consider using serverless architectures like AWS Lambda, which can scale rapidly to handle large numbers of requests without requiring pre-provisioned capacity.
+
+5. Implement Robust Monitoring and Alerting
+
+Real-Time Monitoring:
+
+CloudWatch Dashboards: Set up CloudWatch dashboards to monitor key metrics like request rates, error rates, and latency in real time.
+AWS Shield Advanced Metrics: If using AWS Shield Advanced, monitor Shield-specific metrics for detailed insights into DDoS attack activity.
+Alerting Mechanisms:
+
+Automated Alerts: Configure CloudWatch Alarms to notify your team immediately if thresholds indicating a potential DDoS attack are breached (e.g., a sudden spike in request rates).
+
+AWS SNS Integration: Use AWS Simple Notification Service (SNS) to send alerts to your team via email, SMS, or other messaging services.
+
+6. Plan for Disaster Recovery and Incident Response
+Disaster Recovery (DR):
+
+Backup Strategies: Regularly back up your data and configurations to multiple regions to ensure quick recovery in case of a successful DDoS attack.
+
+Cross-Region Failover: Set up cross-region failover for your critical services, so they can continue running even if an entire region is affected by a DDoS attack.
+
+7. Secure Your Network Infrastructure
+
+Network ACLs:
+
+Restrict Traffic: Use network ACLs to restrict inbound and outbound traffic at the subnet level, allowing only legitimate traffic.
+
+VPC Configuration:
+
+Private Subnets: Host sensitive components of your application in private subnets that are not directly accessible from the internet.
+
+NAT Gateway: Use a NAT Gateway to allow instances in private subnets to access the internet without exposing them to inbound traffic.
+
+8. Optimize DNS Resilience
+
+Route 53:
+DNS Load Balancing: Use AWS Route 53 to manage DNS and distribute traffic across multiple endpoints.
+
+Route 53 Health Checks: Implement health checks and DNS failover to automatically route traffic away from unhealthy endpoints during an attack.
