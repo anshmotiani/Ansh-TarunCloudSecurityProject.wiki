@@ -14,7 +14,7 @@ Services to protect web applications from common exploits and DDoS attacks. We w
 Deployment Plan for Web Application Security Services
 1. Infrastructure Setup
 * AMI Templates:
-** Creation of AMI Templates: Develop custom AMI templates pre-configured with security tools, including Web Application Firewalls (WAF), DDoS protection services, bot mitigation scripts, and application-layer threat intelligence tools.
+> * Creation of AMI Templates: Develop custom AMI templates pre-configured with security tools, including Web Application Firewalls (WAF), DDoS protection services, bot mitigation scripts, and application-layer threat intelligence tools.
 * AWS SSH Keys:
 > * Key Management: Implement a centralized key management system using AWS Secrets Manager to handle SSH keys securely.
 > * Rotation Policy: Establish a key rotation policy to ensure keys are regularly updated and old keys are revoked promptly.
