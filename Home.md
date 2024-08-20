@@ -64,12 +64,12 @@ Deployment Plan for Web Application Security Services
 3. Web Application Firewall (WAF) Integration: Integrate AWS WAF with CloudFront to protect against application-layer attacks (e.g., SQL injection, XSS) in addition to DDoS.
 * Rate-Based Rules: Configure rate-based rules in AWS WAF to limit the number of requests from any single IP address.
 
-3. Implement Rate Limiting and Traffic Filtering
+4. Implement Rate Limiting and Traffic Filtering
 * Filter Malicious Traffic: Use AWS WAF to block traffic from known malicious IP addresses, regions, or networks that are frequently involved in DDoS attacks.
 
-4. Elastic Load Balancing (ELB): Use ELB to distribute incoming traffic across multiple instances, preventing any single instance from being overwhelmed.
+5. Elastic Load Balancing (ELB): Use ELB to distribute incoming traffic across multiple instances, preventing any single instance from being overwhelmed.
 
-5. Implement Robust Monitoring and Alerting
+6. Implement Robust Monitoring and Alerting
 
 * CloudWatch Dashboards: Set up CloudWatch dashboards to monitor key metrics like request rates, error rates, and latency in real time.
 AWS Shield Advanced Metrics: If using AWS Shield Advanced, monitor Shield-specific metrics for detailed insights into DDoS attack activity.
