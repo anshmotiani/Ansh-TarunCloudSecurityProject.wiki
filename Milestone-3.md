@@ -66,16 +66,18 @@ Now, we Download the Damn Vulnerable Web Server
 ￼
 ![Screenshot 2024-08-21 at 6 13 29 PM](https://github.com/user-attachments/assets/7dc13822-4601-4e9b-8c5d-a3715be80c1c)
 
-DVWA is up and running
+DVWA is up and running. 
 
 We now set up a database
 
 ￼
 ![mysql CREATE DATABASE dvwa;](https://github.com/user-attachments/assets/e8068f66-2b14-4222-b904-38fda32f1f1f)
 
-We successfully navigate to our IP address using an HTTP connection and see the DVWS home screen.
+We successfully navigate to our IP address using an HTTP connection and see the DVWS home screen. We set the security level to low for our testing.
 
 ![Screenshot 2024-08-21 at 9 14 24 PM](https://github.com/user-attachments/assets/392ecda5-d353-4b0b-b664-fa8acff4ebe6)
+
+![DVWA](https://github.com/user-attachments/assets/14cbecd0-c9a2-45cf-a233-7f7555b4074b)
 
 # Creating Ubuntu EC2 Instance for Pen Testing outside of VPC
 
