@@ -101,3 +101,10 @@ We create a snapshot to help with data recovery in case our data is lost or comp
 
 ![Create snapshot -](https://github.com/user-attachments/assets/a0aec242-9a7d-4900-9959-c47e0bcf9d36)
 
+# Testing
+
+**DVWS:** We ensured our web server was up and running. We first SSHs into our instance to ensure access. We then performed the necessary downloads and successfully navigated to the site using HTTP protocol.
+
+**Network Access:** We ensured that our VPC, subnets, and routetables were all performing as required. We tested communication between subnets on our VPC and we ensured they were connected to the required services like S3.
+
+**Backup Validation:** We utilized ESB to take snapshots of our progress and were able to see the snapshot in our directory. This confirmed that our progress was saved and we can backup in case an error occurs.
