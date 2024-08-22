@@ -103,7 +103,7 @@ We create a snapshot to help with data recovery in case our data is lost or comp
 
 # Testing
 
-**DVWS:** We ensured our web server was up and running. We first SSHs into our instance to ensure access. We then performed the necessary downloads and successfully navigated to the site using HTTP protocol.
+**DVWS:** We ensured our web server was up and running. We first SSHd into our instance to ensure access. We then performed the necessary downloads and successfully navigated to the site using HTTP protocol.
 
 **Network Access:** We ensured that our VPC, subnets, and routetables were all performing as required. We tested communication between subnets on our VPC and we ensured they were connected to the required services like S3.
 
