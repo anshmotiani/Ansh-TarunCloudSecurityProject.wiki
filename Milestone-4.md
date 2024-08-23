@@ -46,7 +46,7 @@ We modify the IAM role to use the LabRole that is given by Vocareum.
 
 ![Screenshot 2024-08-22 at 3 31 55 PM](https://github.com/user-attachments/assets/79e694ff-869c-4b7f-b517-92b167961ab6)
 
-Now our CloudWatch Agent logs from our DVWA server show up under our CloudWatch LogGroups
+Now our CloudWatch Agent logs from our DVWA server show up under our CloudWatch LogGroups.
 ￼
 ![Screenshot 2024-08-22 at 3 32 56 PM](https://github.com/user-attachments/assets/83ba08ac-ca3e-4bd8-b2a5-b0f279c8d900)
 
