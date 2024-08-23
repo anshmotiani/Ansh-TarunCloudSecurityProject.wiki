@@ -44,7 +44,7 @@ We create a config file that tells the agent which logs to send to CloudWatch. W
 
 We use the following command to start the CloudWatch agent
 
-`sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -c file:/opt/aws/amazon-cloudwatch-agent/bin/cwagent-config.json -s`
+`sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -c file:/opt/aws/amazon-cloudwatch agent/bin/cwagent-config.json -s`
 
 We modify the IAM role to use the LabRole that is given by Vocareum.
 
@@ -54,7 +54,7 @@ Now our CloudWatch Agent logs from our DVWA server show up under our CloudWatch 
 ￼
 ![Screenshot 2024-08-22 at 3 32 56 PM](https://github.com/user-attachments/assets/83ba08ac-ca3e-4bd8-b2a5-b0f279c8d900)
 
-We will now create a metric filter in our CloudWatch log group that will count requests from each IP address. We use the following format for our filter: [ip, identity, user_id, timestamp, request, status_code, size]. We set the metric value to 1 so each time a request from an IP is read, the metric will increase by 1.
+We will now create a metric filter in our CloudWatch log group that will count requests from each IP address. We use the following format for our filter: `[ip, identity, user_id, timestamp, request, status_code, size]`. We set the metric value to 1 so each time a request from an IP is read, the metric will increase by 1.
 ￼
 ![Screenshot 2024-08-22 at 3 41 09 PM](https://github.com/user-attachments/assets/16bfd07a-3d7a-4475-8e34-596bb393cded)
 
