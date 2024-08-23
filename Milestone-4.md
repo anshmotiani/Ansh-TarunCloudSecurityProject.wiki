@@ -17,7 +17,7 @@ We will use AWS WAF and link it to a function that automatically blocks the atta
 
 ![Web ACL details](https://github.com/user-attachments/assets/baffcbb3-dd51-4c47-aca1-bda6b7d6c2dc)
 
-At this moment, we don’t add any rules. We associate it with our previously created load balancer for our specific VPC.. We’ll come back later after creating our Lambda function. Below, you can see the created WebACL.
+At this moment, we don’t add any rules. We associate it with our previously created load balancer for our specific VPC. We’ll come back later after creating our Lambda function. Below, you can see the created WebACL.
 
 ![DVWA-WebACL](https://github.com/user-attachments/assets/cd4dc587-b159-4349-a67f-a72f4f13b007)
 
@@ -32,15 +32,19 @@ We go back to our previously created DVWA-WebACL and add a rule. This rule will 
 
 # Setting up CloudWatch to monitor network traffic
 
-First, we download and install the CloudWatch agent on our DVWA instance with the following code:  wget https://s3.amazonaws.com/amazoncloudwatch-agent/ubuntu/amd64/latest/amazon-cloudwatch-agent.deb
+First, we download and install the CloudWatch agent on our DVWA instance with the following code:  
 
-sudo dpkg -i -E ./amazon-cloudwatch-agent.deb
+`wget https://s3.amazonaws.com/amazoncloudwatch-agent/ubuntu/amd64/latest/amazon-cloudwatch-agent.deb`
+
+`sudo dpkg -i -E ./amazon-cloudwatch-agent.deb`
 
 We create a config file that tells the agent which logs to send to CloudWatch. We call this cwagent-config.json.
 
 ![Screenshot 2024-08-22 at 3 22 34 PM](https://github.com/user-attachments/assets/c1953d64-c12c-449d-ab72-51b75c0dd603)
 
-We use the following command to start the CloudWatch agent  sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -c file:/opt/aws/amazon-cloudwatch-agent/bin/cwagent-config.json -s
+We use the following command to start the CloudWatch agent
+
+`sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -c file:/opt/aws/amazon-cloudwatch-agent/bin/cwagent-config.json -s`
 
 We modify the IAM role to use the LabRole that is given by Vocareum.
 
