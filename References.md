@@ -13,3 +13,8 @@
 
 1. **Lambda:** https://www.youtube.com/watch?v=97q30JjEq9Y
 2. **WAF:** https://www.youtube.com/watch?v=udug43AWeJw
+3. https://www.youtube.com/watch?v=jJbMkqUezpI&t=69s&pp=ygUNRFZXQSBEb3dubG9hZA%3D%3D
+4. https://www.youtube.com/watch?v=sO2Rt70S7WI&pp=ygUcTGFtYmRhIEZ1bmN0aW9uIHRvIEJsb2NrIElQcw%3D%3D
+5. https://www.youtube.com/watch?v=aDW2NDUBAOw&t=167s&pp=ygUGV2ViQUNM
+6. https://www.youtube.com/watch?v=udug43AWeJw&t=2s&pp=ygUGV2ViQUNM
+7. https://www.youtube.com/watch?v=ZR6Pr9Kvv3E&pp=ygUNTWV0cmljIGZpbHRlcg%3D%3D
