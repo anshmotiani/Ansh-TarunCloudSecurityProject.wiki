@@ -18,3 +18,5 @@
 5. https://www.youtube.com/watch?v=aDW2NDUBAOw&t=167s&pp=ygUGV2ViQUNM
 6. https://www.youtube.com/watch?v=udug43AWeJw&t=2s&pp=ygUGV2ViQUNM
 7. https://www.youtube.com/watch?v=ZR6Pr9Kvv3E&pp=ygUNTWV0cmljIGZpbHRlcg%3D%3D
+8. https://www.youtube.com/watch?v=7_NNlnH7sAg
+9. https://www.youtube.com/watch?v=ApGz8tpNLgo
