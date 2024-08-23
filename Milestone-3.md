@@ -54,6 +54,10 @@ We create a security group that allows SSH, HTTP, and HTTPS connection from anyw
 
 ![Screenshot 2024-08-21 at 5 40 04 PM](https://github.com/user-attachments/assets/e6dea077-21ff-44b4-9614-b27d4f7ff74b)
 
+We register this instance with our previously created target group.
+
+![Screenshot 2024-08-22 at 2 56 37 PM](https://github.com/user-attachments/assets/27f2f569-076b-4a55-a810-368c583b0fa2)
+
 Here, we SSH into our server. 
 
 ![software;](https://github.com/user-attachments/assets/fc080a30-92a1-43ff-a6fa-763876728c04)
@@ -64,9 +68,8 @@ Now, we Download the Damn Vulnerable Web Server
 
 DVWA is up and running. 
 
-We now set up a database
+We now set up a database.
 
-￼
 ![mysql CREATE DATABASE dvwa;](https://github.com/user-attachments/assets/e8068f66-2b14-4222-b904-38fda32f1f1f)
 
 We successfully navigate to our IP address using an HTTP connection and see the DVWS home screen. We set the security level to low for our testing.
