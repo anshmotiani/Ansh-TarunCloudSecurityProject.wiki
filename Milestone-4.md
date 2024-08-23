@@ -25,7 +25,7 @@ Now, we will create IP sets in our WAF & Shield console. These are the IPs that 
 
 ![Screenshot 2024-08-22 at 3 02 20 PM](https://github.com/user-attachments/assets/9355d89b-1cf9-498e-b636-e68f3d473afd)
 
-We go back to our previously created DVWA-WebACL and add a rule. This rule will block any IPs from the IP set we just created,
+We go back to our previously created DVWA-WebACL and add a rule. This rule will block any IPs from the IP set we just created.
 
 ![Screenshot 2024-08-22 at 3 04 31 PM](https://github.com/user-attachments/assets/793b2a8c-e492-44e1-8f0f-ef490e4b3a43)
 
