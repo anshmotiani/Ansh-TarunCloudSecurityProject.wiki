@@ -22,7 +22,7 @@ At this moment, we don’t add any rules. We associate it with our previously cr
 ![DVWA-WebACL](https://github.com/user-attachments/assets/cd4dc587-b159-4349-a67f-a72f4f13b007)
 
 Now, we will create IP sets in our WAF & Shield console. These are the IPs that will be blocked in case a DDoS attack is registered. We will not be adding any IP addresses at this moment. Our Lambda function will handle this later.
-￼
+
 ![Screenshot 2024-08-22 at 3 02 20 PM](https://github.com/user-attachments/assets/9355d89b-1cf9-498e-b636-e68f3d473afd)
 
 We go back to our previously created DVWA-WebACL and add a rule. This rule will block any IPs from the IP set we just created,
