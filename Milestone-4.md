@@ -97,7 +97,7 @@ We navigate to our IPSet and see that the IP address of our server has been adde
 ![DVWA-BlockediPs](https://github.com/user-attachments/assets/e7a93697-6f2d-4a38-9ad8-41bb11fe8588)
 
 When we try to use siege again to send an HTTP flood, we see that the connection times out because the IP address is now blocked.
-￼
+
 ![Connection tined out](https://github.com/user-attachments/assets/795795ac-0b17-4026-82ca-c3f38c2323c6)
 
 We successfully halt the DDoS attack.
