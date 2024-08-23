@@ -1,9 +1,5 @@
 # Setting up VPC
 
-Sources 
-* https://www.youtube.com/watch?v=7_NNlnH7sAg
-* https://www.youtube.com/watch?v=ApGz8tpNLgo
-
 Used CIDR block of 10.0.1.1/24, giving us 256 usable IP addresses from 10.0.0.1 to 10.0.0.254
 
 Have one public subnet connected to the outside internet to host web-facing server and content
