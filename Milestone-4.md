@@ -13,7 +13,7 @@ We will use AWS WAF and link it to a function that automatically blocks the atta
 * Trigger: CloudWatch Logs that monitor unusual traffic patterns, such as a high request rate from a specific IP.
 * Action: The Lambda function will add the offending IP addresses to an AWS WAF IP Set to block them.
 
- # Setting up our WebACL and rules￼
+ # Setting up our WebACL and rules
 
 ![Web ACL details](https://github.com/user-attachments/assets/baffcbb3-dd51-4c47-aca1-bda6b7d6c2dc)
 
