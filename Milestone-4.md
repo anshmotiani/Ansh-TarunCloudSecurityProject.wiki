@@ -129,7 +129,7 @@ def extract_ip_from_event(event):
         ip_address = log_parts[0]  # The IP address is the first part of the log
         return ip_address
     
-    return None  # Return None if no IP is found```
+    return None  # Return None if no IP is found ```
 
 
 Now, we will set up a CloudWatch Alarm that will monitor the metric and trigger a Lambda function when certain conditions are met. We trigger this alarm if there are more than 100 requests from one IP in one minute. 
