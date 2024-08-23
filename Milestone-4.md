@@ -29,7 +29,6 @@ We go back to our previously created DVWA-WebACL and add a rule. This rule will 
 
 ![Screenshot 2024-08-22 at 3 04 31 PM](https://github.com/user-attachments/assets/793b2a8c-e492-44e1-8f0f-ef490e4b3a43)
 
-
 # Setting up CloudWatch to monitor network traffic
 
 First, we download and install the CloudWatch agent on our DVWA instance with the following code:  
@@ -65,6 +64,73 @@ We navigate to AWS Lambda to create a script that will activate when our metric 
 Here is the code:
 
 ![Screenshot 2024-08-22 at 4 16 30 PM](https://github.com/user-attachments/assets/aecc629a-2103-4426-9024-17decc2f6628)
+
+A more detailed view:
+
+```import boto3
+import json
+import base64
+import gzip
+import os
+
+waf = boto3.client('wafv2')
+
+def lambda_handler(event, context):
+    # Set the IP set ID and Name
+    ip_set_id = 'a6860734-ad29-44f5-8a79-01f4638eddc1'
+    ip_set_name = 'DVWA-BlockedIPs'
+    scope = 'REGIONAL'
+    
+    # Extract the IP address from the CloudWatch Logs event
+    ip_address = extract_ip_from_event(event)
+    
+    if ip_address:
+        # Fetch the current IP set
+        response = waf.get_ip_set(Name=ip_set_name, Scope=scope, Id=ip_set_id)
+        addresses = response['IPSet']['Addresses']
+        
+        # Check if the IP address is already blocked
+        if ip_address + "/32" not in addresses:
+            # Add the IP address to the list
+            addresses.append(f"{ip_address}/32")
+            
+            # Update the IP set with the new list of blocked addresses
+            waf.update_ip_set(
+                Name=ip_set_name,
+                Scope=scope,
+                Id=ip_set_id,
+                LockToken=response['LockToken'],
+                Addresses=addresses
+            )
+            
+            print(f"Blocked IP address: {ip_address}")
+        else:
+            print(f"IP address {ip_address} is already blocked")
+    else:
+        print("No valid IP address found in the event")
+
+    return {
+        'statusCode': 200,
+        'body': json.dumps('IP blocking completed')
+    }
+
+def extract_ip_from_event(event):
+    # Decode the CloudWatch Logs data
+    cw_data = event['awslogs']['data']
+    compressed_payload = base64.b64decode(cw_data)
+    uncompressed_payload = gzip.decompress(compressed_payload)
+    log_events = json.loads(uncompressed_payload)['logEvents']
+    
+    for log_event in log_events:
+        message = log_event['message']
+        # Extract the IP from the log message based on the filter format
+        # Filter format is [ip, identity, user_id, timestamp, request, status_code, size] 
+        log_parts = message.split()
+        ip_address = log_parts[0]  # The IP address is the first part of the log
+        return ip_address
+    
+    return None  # Return None if no IP is found```
+
 
 Now, we will set up a CloudWatch Alarm that will monitor the metric and trigger a Lambda function when certain conditions are met. We trigger this alarm if there are more than 100 requests from one IP in one minute. 
 
